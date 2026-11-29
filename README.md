@@ -4,7 +4,8 @@ Personal portfolio website for yours truly.
 
 ## Pages
 
-- **/** (`src/pages/index.astro`): projects, resume link, photography card
+- **/** (`src/pages/index.astro`): projects, plus cards for the sections below and YouTube
+- **/bookmarks** (`src/pages/bookmarks/`): searchable list of recommended sites
 - **/cyber** (`public/cyber.html`): cybersecurity portfolio, styled as a desktop OS environment (live, but not linked from the landing page)
 - **/photography** (`public/photography.html`): photography gallery
 - **/services** (`public/services.html`): services and booking page (live, but not linked from the landing page)
@@ -76,8 +77,8 @@ sections are hidden too. Push to `main` to publish.
 
 1. Add a side-on photo of the bike as `src/content/garage/bike.jpg`.
 2. Edit `src/content/garage/mods.json`. Each mod needs `id`, `name` and
-   `description`. Optional: `brand`, `price`, `notes` (installation), `link`,
-   `video`, `photo`, `photoAlt`, `post` (an Archives file name without `.md`)
+   `description`. Optional: `brand`, `price`, `notes` (installation), `link`
+   and `video` (`https` only), `photo`, `photoAlt`, `post` (an Archives file name without `.md`)
    and `hotspot`.
 3. For hotspots, run `npm run dev`, open `/garage` and click the bike. The
    coordinates to paste appear below it.
