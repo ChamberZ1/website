@@ -379,7 +379,7 @@ h2 {
 
 .purity { margin-top: 2rem; }
 .purity-form[hidden], .purity-result[hidden] { display: none; }
-.purity-note { margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.875rem; }
+.purity-note { margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.875rem; font-weight: 700; }
 .purity-note[hidden] { display: none; }
 /* Two columns when there is room for both; one on narrow screens. */
 .purity-list { columns: 2 22rem; column-gap: 2.5rem; list-style: none; }
@@ -422,10 +422,6 @@ h2 {
 .purity-score { font-size: 5.5rem; font-weight: 700; line-height: 1.1; }
 .purity-verdict { font-size: 1.5rem; font-weight: 700; }
 .purity-blurb { margin-top: 0.25rem; color: var(--text-muted); }
-.purity-scale { max-width: 24rem; margin: 1.75rem auto 0; padding-top: 1.25rem; list-style: none; text-align: left; border-top: 1px solid var(--border); }
-.purity-scale li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0.75rem; color: var(--text-muted); border-radius: var(--radius); }
-.purity-scale li.is-current { color: var(--text); background: var(--border); font-weight: 700; }
-.purity-range { flex-shrink: 0; font-size: 0.875rem; }
 .purity-source { margin: 1.5rem 0; color: var(--text-muted); font-size: 0.875rem; }
 
 /* ---------- bookmarks ---------- */

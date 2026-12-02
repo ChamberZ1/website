@@ -9,11 +9,6 @@ import { questions, verdicts } from '../data/bikePurity';
         <p id="purity-score" class="purity-score"></p>
         <p id="purity-verdict" class="purity-verdict"></p>
         <p id="purity-blurb" class="purity-blurb"></p>
-        <ol id="purity-scale" class="purity-scale" aria-label="All score titles">
-            {verdicts.map(({ min, max, title, blurb }) => (
-                <li data-min={min} data-blurb={blurb}><span>{title}</span> <span class="purity-range">{min}–{max}</span></li>
-            ))}
-        </ol>
         <p class="purity-source">Bike Purity Test, zcharles.com</p>
         <div class="purity-actions">
             <button type="button" id="purity-print" class="button">Print</button>
@@ -35,5 +30,10 @@ import { questions, verdicts } from '../data/bikePurity';
             <button type="submit" id="purity-submit" class="button button-primary">Calculate my score</button>
         </div>
     </form>
+
+    {/* Score titles for the script. Hidden so people only learn the one they earn. */}
+    <ul id="purity-scale" hidden>
+        {verdicts.map(({ min, title, blurb }) => <li data-min={min} data-title={title}>{blurb}</li>)}
+    </ul>
 </div>
 <script is:inline src="/js/bike-purity.js"></script>

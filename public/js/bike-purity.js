@@ -28,13 +28,8 @@
         score = value;
         byId('purity-result-heading').textContent = shared ? 'Shared score' : 'Your score';
         byId('purity-score').textContent = value;
-        byId('purity-verdict').textContent = band.firstElementChild.textContent;
-        byId('purity-blurb').textContent = band.dataset.blurb;
-        scale.forEach((item) => {
-            item.classList.toggle('is-current', item === band);
-            if (item === band) item.setAttribute('aria-current', 'true');
-            else item.removeAttribute('aria-current');
-        });
+        byId('purity-verdict').textContent = band.dataset.title;
+        byId('purity-blurb').textContent = band.textContent;
         share.hidden = shared;
         retake.textContent = shared ? 'Take the test' : 'Retake';
         form.hidden = true;

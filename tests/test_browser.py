@@ -388,7 +388,8 @@ class BrowserTests(unittest.TestCase):
         self.load(page + '?score=0')
         self.assertEqual(self.script(text, 'purity-result-heading'), 'Shared score')
         self.assertEqual(self.script(text, 'purity-verdict'), 'Motorcycle Menace to Society')
-        self.assertEqual(self.script("return document.querySelector('.purity-scale [aria-current]').dataset.min"), '0')
+        self.assertTrue(self.script("return document.getElementById('purity-scale').hidden"),
+                        'Only the earned score title is shown')
         for bad in ('101', 'abc', '-1'):
             with self.subTest(score=bad):
                 self.load(page + '?score=' + bad)
