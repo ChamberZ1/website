@@ -23,7 +23,7 @@ import { questions, verdicts } from '../data/bikePurity';
     </section>
 
     <form id="purity-form" class="purity-form" aria-label="Bike Purity Test">
-        <p class="purity-note">Nothing you check leaves your browser. This is a scorecard, not a to-do list. Wear your gear.</p>
+        <p class="purity-note">Your checked answers stay in your browser. If you share your result, only your final score is included in the link. This is a scorecard, not a to-do list. Wear your gear.</p>
         <ol class="purity-list">
             {questions.map((question, index) => (
                 <li><label><span class="purity-number" aria-hidden="true">{index + 1}.</span><input type="checkbox" /><span>{question}</span></label></li>
