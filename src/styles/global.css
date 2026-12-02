@@ -187,7 +187,7 @@ body {
     transition: color 0.2s var(--ease);
 }
 .bare-back:hover { color: var(--text); }
-.bare-back svg { width: 24px; height: 24px; }
+.bare-back svg { width: 28px; height: 28px; }
 
 /* ---------- navigation ---------- */
 
