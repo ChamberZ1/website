@@ -9,6 +9,11 @@ import { questions, verdicts } from '../data/bikePurity';
         <p id="purity-score" class="purity-score"></p>
         <p id="purity-verdict" class="purity-verdict"></p>
         <p id="purity-blurb" class="purity-blurb"></p>
+        <ol id="purity-scale" class="purity-scale" aria-label="All score titles">
+            {verdicts.map(({ min, max, title, blurb }) => (
+                <li data-min={min} data-blurb={blurb}><span>{title}</span> <span class="purity-range">{min}–{max}</span></li>
+            ))}
+        </ol>
         <p class="purity-source">Bike Purity Test, zcharles.com</p>
         <div class="purity-actions">
             <button type="button" id="purity-print" class="button">Print</button>
@@ -18,19 +23,17 @@ import { questions, verdicts } from '../data/bikePurity';
     </section>
 
     <form id="purity-form" class="purity-form" aria-label="Bike Purity Test">
+        <p class="purity-note">Nothing you check leaves your browser. This is a scorecard, not a to-do list. Wear your gear.</p>
         <ol class="purity-list">
             {questions.map((question, index) => (
                 <li><label><span class="purity-number" aria-hidden="true">{index + 1}.</span><input type="checkbox" /><span>{question}</span></label></li>
             ))}
         </ol>
-        <p id="purity-nojs" class="purity-instructions">Scoring needs JavaScript. Without it, your score is {questions.length} minus the number of boxes you checked.</p>
-        <div class="purity-actions">
-            <button type="submit" id="purity-submit" class="button button-primary" hidden>Calculate my score</button>
+        <p id="purity-nojs" class="purity-note">Scoring needs JavaScript. Without it, your score is {questions.length} minus the number of boxes you checked.</p>
+        <div id="purity-bar" class="purity-bar" hidden>
+            <p class="purity-live">Score <strong id="purity-live-score">{questions.length}</strong> <span id="purity-live-count">0 checked</span></p>
+            <button type="submit" id="purity-submit" class="button button-primary">Calculate my score</button>
         </div>
     </form>
-
-    <ul id="purity-verdicts" hidden>
-        {verdicts.map(({ min, title, blurb }) => <li data-min={min} data-title={title}>{blurb}</li>)}
-    </ul>
 </div>
 <script is:inline src="/js/bike-purity.js"></script>

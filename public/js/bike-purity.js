@@ -8,19 +8,33 @@
     const boxes = form.querySelectorAll('input[type="checkbox"]');
     const share = byId('purity-share');
     const retake = byId('purity-retake');
-    const verdicts = [...byId('purity-verdicts').children]
-        .map((item) => ({ min: Number(item.dataset.min), title: item.dataset.title, blurb: item.textContent }))
-        .sort((a, b) => b.min - a.min);
+    const scale = [...byId('purity-scale').children];
     let score = 0;
     let resetLabel;
 
+    function checked() {
+        return form.querySelectorAll('input:checked').length;
+    }
+
+    function updateLive() {
+        const count = checked();
+        byId('purity-live-score').textContent = boxes.length - count;
+        byId('purity-live-count').textContent = count + ' checked';
+    }
+
     function show(value, shared) {
-        const verdict = verdicts.find(({ min }) => value >= min);
+        // The scale runs from the highest band down, so the first band reached is the right one.
+        const band = scale.find((item) => value >= Number(item.dataset.min));
         score = value;
         byId('purity-result-heading').textContent = shared ? 'Shared score' : 'Your score';
         byId('purity-score').textContent = value;
-        byId('purity-verdict').textContent = verdict.title;
-        byId('purity-blurb').textContent = verdict.blurb;
+        byId('purity-verdict').textContent = band.firstElementChild.textContent;
+        byId('purity-blurb').textContent = band.dataset.blurb;
+        scale.forEach((item) => {
+            item.classList.toggle('is-current', item === band);
+            if (item === band) item.setAttribute('aria-current', 'true');
+            else item.removeAttribute('aria-current');
+        });
         share.hidden = shared;
         retake.textContent = shared ? 'Take the test' : 'Retake';
         form.hidden = true;
@@ -29,13 +43,16 @@
         result.focus();
     }
 
+    form.addEventListener('change', updateLive);
+
     form.addEventListener('submit', function (event) {
         event.preventDefault();
-        show(boxes.length - form.querySelectorAll('input:checked').length, false);
+        show(boxes.length - checked(), false);
     });
 
     retake.addEventListener('click', function () {
         form.reset();
+        updateLive();
         result.hidden = true;
         form.hidden = false;
         history.replaceState(null, '', location.pathname);
@@ -68,8 +85,10 @@
     });
 
     byId('purity-nojs').hidden = true;
-    byId('purity-submit').hidden = false;
+    byId('purity-bar').hidden = false;
     if (matchMedia('(pointer: coarse)').matches && navigator.share) share.textContent = 'Share';
+    // Browsers can restore ticked boxes when the page is reloaded.
+    updateLive();
 
     const shared = new URLSearchParams(location.search).get('score');
     if (/^\d{1,3}$/.test(shared || '') && Number(shared) <= boxes.length) show(Number(shared), true);

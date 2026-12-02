@@ -139,8 +139,9 @@ class SiteTests(unittest.TestCase):
     def test_bike_purity_test(self):
         tags = Page(ROOT / 'archives' / 'bike-purity-test.html').tags
         self.assertEqual(sum(t == 'input' and a.get('type') == 'checkbox' for t, a in tags), 100)
-        minimums = sorted(int(a['data-min']) for _, a in tags if 'data-min' in a)
-        self.assertEqual((minimums[0], minimums[-1]), (0, 100), 'Every score from 0 to 100 needs a verdict')
+        minimums = [int(a['data-min']) for _, a in tags if 'data-min' in a]
+        self.assertEqual(minimums, sorted(minimums, reverse=True), 'Score titles must run from highest to lowest')
+        self.assertEqual(minimums[-1], 0, 'Every score down to 0 needs a title')
         self.assertTrue(any(t == 'script' and a.get('src') == '/js/bike-purity.js' for t, a in tags))
 
     def test_private_documents_stay_removed(self):

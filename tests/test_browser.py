@@ -376,6 +376,7 @@ class BrowserTests(unittest.TestCase):
         text = "return document.getElementById(arguments[0]).textContent"
         self.load(page)
         self.script("[...document.querySelectorAll('.purity-list input')].slice(0, 3).forEach(box => box.click())")
+        self.assertEqual(self.script(text, 'purity-live-score'), '97')
         self.click('#purity-submit')
         self.assertEqual(self.script(text, 'purity-score'), '97')
         self.assertEqual(self.script('return location.search'), '?score=97')
@@ -383,9 +384,11 @@ class BrowserTests(unittest.TestCase):
         self.click('#purity-retake')
         self.assertEqual(self.script("return document.querySelectorAll('.purity-list input:checked').length"), 0)
         self.assertEqual(self.script('return location.search'), '')
+        self.assertEqual(self.script(text, 'purity-live-score'), '100')
         self.load(page + '?score=0')
         self.assertEqual(self.script(text, 'purity-result-heading'), 'Shared score')
-        self.assertEqual(self.script(text, 'purity-verdict'), 'Legend, allegedly')
+        self.assertEqual(self.script(text, 'purity-verdict'), 'Motorcycle Menace to Society')
+        self.assertEqual(self.script("return document.querySelector('.purity-scale [aria-current]').dataset.min"), '0')
         for bad in ('101', 'abc', '-1'):
             with self.subTest(score=bad):
                 self.load(page + '?score=' + bad)

@@ -103,13 +103,12 @@ export const questions = [
     'Ridden on a suspended license',
 ];
 
-/** Highest band first; a score gets the first band whose minimum it reaches. */
+/** Highest band first, covering every score from 0 to 100. */
 export const verdicts = [
-    { min: 100, title: 'Showroom fresh', blurb: 'Not a single box. Have you ever even sat on one?' },
-    { min: 95, title: 'Training wheels', blurb: 'You have dipped a toe in. The rest of the list is waiting.' },
-    { min: 80, title: 'Sunday rider', blurb: 'Nice weather, nice roads, nothing reckless. Mostly.' },
-    { min: 60, title: 'Daily rider', blurb: 'Rain or shine, you ride, and you have the stories to prove it.' },
-    { min: 40, title: 'Canyon carver', blurb: 'Pegs have been dragged. Limits have been found.' },
-    { min: 20, title: 'Full send', blurb: 'Your guardian angel has asked for a transfer.' },
-    { min: 0, title: 'Legend, allegedly', blurb: 'Your insurance company knows you by name.' },
+    { min: 90, max: 100, title: 'Garage Virgin', blurb: 'Your bike, if you have one, has mostly seen the inside of a garage.' },
+    { min: 70, max: 89, title: 'Baby Biker', blurb: 'You know the basics and have a story or two. Keep the rubber side down.' },
+    { min: 50, max: 69, title: 'Weekend Warrior', blurb: 'You have seen some things. Mostly bugs and bad drivers.' },
+    { min: 30, max: 49, title: 'Road Degenerate', blurb: 'Pegs have been dragged, limits have been found, and your mom does not know half of it.' },
+    { min: 10, max: 29, title: 'Two-Wheeled Menace', blurb: 'Your guardian angel has asked for a transfer.' },
+    { min: 0, max: 9, title: 'Motorcycle Menace to Society', blurb: 'Your insurance company knows you by name.' },
 ];
