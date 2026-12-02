@@ -12,6 +12,8 @@ const archives = defineCollection({
         category: z.string(),
         cover: image().optional(),
         coverAlt: z.string().default(''),
+        // Adds an interactive page section after the text.
+        quiz: z.enum(['bike-purity']).optional(),
         // Posts stay hidden until draft is false, and off the homepage unless asked for.
         draft: z.boolean().default(true),
         showOnHome: z.boolean().default(false),

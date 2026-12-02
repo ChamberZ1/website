@@ -136,6 +136,13 @@ class SiteTests(unittest.TestCase):
             target = resolve(ROOT / 'index.html', urlsplit(url.text).path)
             self.assertTrue(target.is_file(), f'sitemap lists missing {url.text}')
 
+    def test_bike_purity_test(self):
+        tags = Page(ROOT / 'archives' / 'bike-purity-test.html').tags
+        self.assertEqual(sum(t == 'input' and a.get('type') == 'checkbox' for t, a in tags), 100)
+        minimums = sorted(int(a['data-min']) for _, a in tags if 'data-min' in a)
+        self.assertEqual((minimums[0], minimums[-1]), (0, 100), 'Every score from 0 to 100 needs a verdict')
+        self.assertTrue(any(t == 'script' and a.get('src') == '/js/bike-purity.js' for t, a in tags))
+
     def test_private_documents_stay_removed(self):
         self.assertEqual([p.name for p in ROOT.rglob('*.pdf')], ['zcharles-resume.pdf'])
 

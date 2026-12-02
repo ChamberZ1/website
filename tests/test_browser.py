@@ -371,9 +371,30 @@ class BrowserTests(unittest.TestCase):
         self.key('\ue00c')
         self.assertTrue(self.script('return document.activeElement.matches(arguments[0])', toggle))
 
+    def test_bike_purity_scores_and_shares(self):
+        page = 'archives/bike-purity-test'
+        text = "return document.getElementById(arguments[0]).textContent"
+        self.load(page)
+        self.script("[...document.querySelectorAll('.purity-list input')].slice(0, 3).forEach(box => box.click())")
+        self.click('#purity-submit')
+        self.assertEqual(self.script(text, 'purity-score'), '97')
+        self.assertEqual(self.script('return location.search'), '?score=97')
+        self.assertEqual(self.script('return document.activeElement.id'), 'purity-result')
+        self.click('#purity-retake')
+        self.assertEqual(self.script("return document.querySelectorAll('.purity-list input:checked').length"), 0)
+        self.assertEqual(self.script('return location.search'), '')
+        self.load(page + '?score=0')
+        self.assertEqual(self.script(text, 'purity-result-heading'), 'Shared score')
+        self.assertEqual(self.script(text, 'purity-verdict'), 'Legend, allegedly')
+        for bad in ('101', 'abc', '-1'):
+            with self.subTest(score=bad):
+                self.load(page + '?score=' + bad)
+                self.assertTrue(self.script("return document.getElementById('purity-result').hidden"))
+
     def test_pages_do_not_overflow_at_mobile_width(self):
         self.resize(320, 800)
-        for page in ('index.html', 'services.html', 'photography.html', 'cyber.html'):
+        for page in ('index.html', 'services.html', 'photography.html', 'cyber.html',
+                     'archives/bike-purity-test.html'):
             with self.subTest(page=page):
                 self.load(page)
                 if page == 'index.html':

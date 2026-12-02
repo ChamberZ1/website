@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import BikePurity from '../../components/BikePurity.astro';
 import { getPosts, isoDate, longDate } from '../../data/posts';
 
 export async function getStaticPaths() {
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, date, updated, summary, category, cover, coverAlt, draft } = post.data;
+const { title, date, updated, summary, category, cover, coverAlt, quiz, draft } = post.data;
 const { Content } = await render(post);
 const preview = cover && await getImage({ src: cover, width: Math.min(cover.width, 1200), format: 'jpg' });
 const url = `https://zcharles.com/archives/${post.id}`;
@@ -36,6 +37,7 @@ const schema = {
         </p>
         {cover && <Image src={cover} alt={coverAlt} width={Math.min(cover.width, 1200)} />}
         <div class="prose"><Content /></div>
+        {quiz === 'bike-purity' && <BikePurity />}
         <p class="block-link"><a href="/archives">All posts</a></p>
     </article>
 </Base>

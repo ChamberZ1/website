@@ -339,6 +339,50 @@ h2 {
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose :is(th, td) { padding: 0.4rem 0.75rem; border: 1px solid var(--border); text-align: left; }
 
+/* ---------- bike purity test ---------- */
+
+.button {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    color: var(--text);
+    background: var(--bg-raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease);
+}
+.button:hover { border-color: var(--text-muted); }
+.button-primary { color: var(--bg); background: var(--text); border-color: var(--text); font-weight: 700; }
+.button-primary:hover { border-color: var(--text); }
+.button[hidden] { display: none; }
+
+.purity { margin-top: 2rem; }
+.purity-form[hidden], .purity-result[hidden] { display: none; }
+.purity-instructions { color: var(--text-muted); }
+.purity-instructions[hidden] { display: none; }
+.purity-list { margin: 0 0 1.5rem; list-style: none; }
+.purity-list label { display: grid; grid-template-columns: 2.25rem auto 1fr; align-items: start; column-gap: 0.6rem; padding: 0.2rem 0; cursor: pointer; }
+.purity-number { color: var(--text-muted); font-size: 0.875rem; line-height: 1.6rem; text-align: right; }
+/* Centred on the first line of text, so long items wrap cleanly. */
+.purity-list input { width: 1.05rem; height: 1.05rem; margin-top: 0.28rem; accent-color: var(--text); }
+.purity-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.purity-form .purity-actions { justify-content: flex-start; }
+
+.purity-result {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.purity-result:focus { outline: none; }
+.purity-result h2 { margin: 0; color: var(--text-muted); font-size: 1rem; font-weight: 400; }
+.purity-score { font-size: 5.5rem; font-weight: 700; line-height: 1.1; }
+.purity-verdict { font-size: 1.5rem; font-weight: 700; }
+.purity-blurb { margin-top: 0.25rem; color: var(--text-muted); }
+.purity-source { margin: 1.5rem 0; color: var(--text-muted); font-size: 0.875rem; }
+
 /* ---------- bookmarks ---------- */
 
 .bookmark-search { max-width: 44rem; margin-top: 1.25rem; }
@@ -483,6 +527,7 @@ h2 {
     .post-filter button, .mod-links a { min-height: 44px; }
     .bookmark-nav a, .bookmark-group a { display: inline-flex; align-items: center; min-height: 44px; }
     .bookmark-group li { padding: 0 0 0.5rem; }
+    .purity-list label { min-height: 44px; padding: 0.35rem 0; }
     .bookmark-description { display: block; margin: -0.35rem 0 0; }
     .post-list :is(h2, h3) a, .block-link a { display: inline-flex; align-items: center; min-height: 44px; }
     .links a { width: 100%; font-size: 1rem; }
@@ -510,4 +555,23 @@ h2 {
 
 @media (max-width: 600px) {
     .project-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+    /* Ink on paper in either theme. :root:root outranks the dark-theme rules above. */
+    :root:root {
+        --bg: #ffffff;
+        --bg-raised: #ffffff;
+        --text: #000000;
+        --text-muted: #444444;
+        --border: #bbbbbb;
+        --border-strong: #888888;
+        color-scheme: light;
+    }
+    .sidebar, .theme-toggle, .skip-link, .site-footer, .block-link, .purity-actions { display: none; }
+    .page-layout { display: block; padding: 0; }
+    /* A printed result is just the score card. */
+    .post:has(.purity-result:not([hidden])) :is(.post-meta, .prose) { display: none; }
 }

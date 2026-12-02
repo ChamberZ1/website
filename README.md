@@ -5,6 +5,7 @@ Personal portfolio website for yours truly.
 ## Pages
 
 - **/** (`src/pages/index.astro`): projects, plus cards for the sections below and YouTube
+- **/archives** (`src/content/archives/`): posts, including the Bike Purity Test
 - **/bookmarks** (`src/pages/bookmarks/`): searchable list of recommended sites
 - **/cyber** (`public/cyber.html`): cybersecurity portfolio, styled as a desktop OS environment (live, but not linked from the landing page)
 - **/photography** (`public/photography.html`): photography gallery
@@ -54,12 +55,17 @@ npm run build    # output in dist/
    | `cover`, `coverAlt` | no | Such as `./images/my-trip.jpg`, with a description |
    | `draft` | no | Defaults to `true` (hidden). Set `false` to publish |
    | `showOnHome` | no | Defaults to `false`. Set `true` to list it on the homepage |
+   | `quiz` | no | `bike-purity` adds the Bike Purity Test below the text |
 
 3. Write below it in Markdown. Put images in `src/content/archives/images/` and
    add them with `![description](./images/photo.jpg)`.
 4. Check it with `npm run dev`, then push to `main`.
 
 The Archives link appears by itself once one post is published.
+
+The Bike Purity Test's 100 questions and score verdicts are in
+`src/data/bikePurity.ts`; keep exactly 100 questions. Scoring runs in the browser
+(`public/js/bike-purity.js`), and only the final score goes into a shared link.
 
 This repository is public, so anyone can read a draft on GitHub, and an image's
 location data stays in the original file. Keep private drafts elsewhere and
