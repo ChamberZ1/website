@@ -379,7 +379,8 @@ h2 {
 
 .purity { margin-top: 2rem; }
 .purity-form[hidden], .purity-result[hidden] { display: none; }
-.purity-note { margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.875rem; font-weight: 700; }
+/* A caution, so it uses full-strength text rather than the muted grey. */
+.purity-note { margin-bottom: 1.5rem; color: var(--text); font-size: 0.875rem; font-weight: 700; }
 .purity-note[hidden] { display: none; }
 /* Two columns when there is room for both; one on narrow screens. */
 .purity-list { columns: 2 22rem; column-gap: 2.5rem; list-style: none; }
