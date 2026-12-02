@@ -396,8 +396,9 @@ class BrowserTests(unittest.TestCase):
 
     def test_pages_do_not_overflow_at_mobile_width(self):
         self.resize(320, 800)
-        for page in ('index.html', 'services.html', 'photography.html', 'cyber.html',
-                     'archives/bike-purity-test.html'):
+        # cyber.html stays last: the window check after the loop runs on it.
+        for page in ('index.html', 'services.html', 'photography.html',
+                     'archives/bike-purity-test.html', 'cyber.html'):
             with self.subTest(page=page):
                 self.load(page)
                 if page == 'index.html':
