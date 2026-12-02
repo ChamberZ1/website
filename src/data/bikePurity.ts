@@ -87,7 +87,7 @@ export const questions = [
     'Low-sided',
     'High-sided',
     'Crashed with a passenger on board',
-    'Been hurt in a crash',
+    'Been injured in a crash',
     'Gone to the hospital after a crash',
     'Totaled a bike',
     'Gotten back on after a crash',
