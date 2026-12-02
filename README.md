@@ -55,6 +55,7 @@ npm run build    # output in dist/
    | `cover`, `coverAlt` | no | Such as `./images/my-trip.jpg`, with a description |
    | `draft` | no | Defaults to `true` (hidden). Set `false` to publish |
    | `showOnHome` | no | Defaults to `false`. Set `true` to list it on the homepage |
+   | `linkPreview` | no | A 1200x630 PNG in `public/assets/img/` used only for link previews, such as `/assets/img/link-preview-bike-purity.png` |
    | `quiz` | no | `bike-purity` adds the Bike Purity Test below the text |
 
 3. Write below it in Markdown. Put images in `src/content/archives/images/` and

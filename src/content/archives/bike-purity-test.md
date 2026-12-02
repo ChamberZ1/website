@@ -4,6 +4,7 @@ date: 2026-12-02
 summary: "100 questions on how far you have pushed it on two wheels. Check what you have done and get your score."
 category: Fun
 quiz: bike-purity
+linkPreview: /assets/img/link-preview-bike-purity.png
 draft: false
 ---
 

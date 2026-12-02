@@ -10,9 +10,10 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, date, updated, summary, category, cover, coverAlt, quiz, draft } = post.data;
+const { title, date, updated, summary, category, cover, coverAlt, linkPreview, quiz, draft } = post.data;
 const { Content } = await render(post);
-const preview = cover && await getImage({ src: cover, width: Math.min(cover.width, 1200), format: 'jpg' });
+const coverPreview = cover && await getImage({ src: cover, width: Math.min(cover.width, 1200), format: 'jpg' });
+const preview = linkPreview ?? coverPreview?.src;
 const url = `https://zcharles.com/archives/${post.id}`;
 const schema = {
     '@context': 'https://schema.org',
@@ -23,11 +24,11 @@ const schema = {
     mainEntityOfPage: url,
     datePublished: isoDate(date),
     dateModified: isoDate(updated ?? date),
-    image: preview && new URL(preview.src, Astro.site).href,
+    image: preview && new URL(preview, Astro.site).href,
     author: { '@type': 'Person', '@id': 'https://zcharles.com/#person', name: 'Charles Zhao', url: 'https://zcharles.com/' },
 };
 ---
-<Base title={`${title} | Charles Zhao`} description={summary} path={`/archives/${post.id}`} image={preview?.src} published={isoDate(date)} schema={schema} back={quiz ? { href: '/archives', label: 'Back to Archives' } : undefined}>
+<Base title={`${title} | Charles Zhao`} description={summary} path={`/archives/${post.id}`} image={preview} published={isoDate(date)} schema={schema} back={quiz ? { href: '/archives', label: 'Back to Archives' } : undefined}>
     <article class="post">
         <h1>{title}</h1>
         <p class="post-meta">

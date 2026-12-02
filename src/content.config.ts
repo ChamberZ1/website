@@ -12,6 +12,8 @@ const archives = defineCollection({
         category: z.string(),
         cover: image().optional(),
         coverAlt: z.string().default(''),
+        // A 1200x630 image in public/ shown only in link previews, not on the page.
+        linkPreview: z.string().regex(/^\/assets\/img\/[\w-]+\.png$/).optional(),
         // Adds an interactive page section after the text.
         quiz: z.enum(['bike-purity']).optional(),
         // Posts stay hidden until draft is false, and off the homepage unless asked for.

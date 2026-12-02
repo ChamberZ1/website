@@ -143,6 +143,9 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(minimums, sorted(minimums, reverse=True), 'Score titles must run from highest to lowest')
         self.assertEqual(minimums[-1], 0, 'Every score down to 0 needs a title')
         self.assertTrue(any(t == 'script' and a.get('src') == '/js/bike-purity.js' for t, a in tags))
+        preview = 'https://zcharles.com/assets/img/link-preview-bike-purity.png'
+        self.assertIn(('meta', {'property': 'og:image', 'content': preview}), tags)
+        self.assertTrue((ROOT / 'assets' / 'img' / 'link-preview-bike-purity.png').is_file())
 
     def test_private_documents_stay_removed(self):
         self.assertEqual([p.name for p in ROOT.rglob('*.pdf')], ['zcharles-resume.pdf'])
