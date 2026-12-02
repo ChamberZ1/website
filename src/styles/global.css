@@ -175,8 +175,19 @@ body {
 .page-layout-bare .post { max-width: none; }
 .page-layout-bare :is(.prose, .purity-note, .purity-result) { max-width: 42rem; }
 .bare-header { display: flex; align-items: center; min-height: var(--theme-toggle-size); }
-.bare-home { color: var(--text); font-size: 1.25rem; font-weight: 700; text-decoration: none; }
-.bare-home:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.bare-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+    color: var(--text-muted);
+    border-radius: var(--radius);
+    transition: color 0.2s var(--ease);
+}
+.bare-back:hover { color: var(--text); }
+.bare-back svg { width: 24px; height: 24px; }
 
 /* ---------- navigation ---------- */
 
