@@ -5,7 +5,7 @@ export const questions = [
     'Ridden on the back of a motorcycle',
     'Ridden a scooter, dirt bike or pit bike',
     'Ridden a motorcycle yourself',
-    'Stalled pulling away from a stop',
+    'Stalled at a stop with cars behind you',
     'Tipped a bike over while standing still',
     'Tried to ride off with your kickstand down',
     'Dropped your bike in front of an audience',
