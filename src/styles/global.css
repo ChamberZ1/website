@@ -169,6 +169,12 @@ body {
 .sidebar-toggle[aria-expanded="true"] .hamburger-icon::before { transform: translateY(6px) rotate(45deg); }
 .sidebar-toggle[aria-expanded="true"] .hamburger-icon::after { transform: translateY(-6px) rotate(-45deg); }
 
+/* Standalone pages such as the Bike Purity Test: no sidebar, one centred column. */
+.page-layout-bare { grid-template-columns: minmax(0, 46rem); justify-content: center; gap: 2.5rem; padding-top: 3rem; }
+.bare-header { display: flex; align-items: center; min-height: var(--theme-toggle-size); }
+.bare-home { color: var(--text); font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.bare-home:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
 /* ---------- navigation ---------- */
 
 .links {
@@ -520,6 +526,7 @@ h2 {
         padding-right: calc(var(--theme-toggle-size) + 1rem);
     }
     .site-name { margin: 0; font-size: 1.35rem; }
+    .bare-header { padding-right: calc(var(--theme-toggle-size) + 1rem); }
     /* Stay in the header instead of floating over the cards. */
     .theme-toggle { position: absolute; }
     .links { gap: 0; }
@@ -570,7 +577,7 @@ h2 {
         --border-strong: #888888;
         color-scheme: light;
     }
-    .sidebar, .theme-toggle, .skip-link, .site-footer, .block-link, .purity-actions { display: none; }
+    .sidebar, .bare-header, .theme-toggle, .skip-link, .site-footer, .block-link, .purity-actions { display: none; }
     .page-layout { display: block; padding: 0; }
     /* A printed result is just the score card. */
     .post:has(.purity-result:not([hidden])) :is(.post-meta, .prose) { display: none; }

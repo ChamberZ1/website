@@ -27,7 +27,7 @@ const schema = {
     author: { '@type': 'Person', '@id': 'https://zcharles.com/#person', name: 'Charles Zhao', url: 'https://zcharles.com/' },
 };
 ---
-<Base title={`${title} | Charles Zhao`} description={summary} path={`/archives/${post.id}`} image={preview?.src} published={isoDate(date)} schema={schema}>
+<Base title={`${title} | Charles Zhao`} description={summary} path={`/archives/${post.id}`} image={preview?.src} published={isoDate(date)} schema={schema} bare={Boolean(quiz)}>
     <article class="post">
         <h1>{title}</h1>
         <p class="post-meta">

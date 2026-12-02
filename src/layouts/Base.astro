@@ -17,9 +17,11 @@ interface Props {
     published?: string;
     /** schema.org data for search engines. */
     schema?: object;
+    /** A single centred column with a home link instead of the sidebar. */
+    bare?: boolean;
 }
 
-const { title, description, path, noindex = false, image, published, schema } = Astro.props;
+const { title, description, path, noindex = false, image, published, schema, bare = false } = Astro.props;
 const url = path && new URL(path, Astro.site).href;
 const hasFeed = (await getPosts()).length > 0;
 // The dev server needs inline code and a websocket; the built site does not.
@@ -64,8 +66,8 @@ const csp = import.meta.env.PROD && "default-src 'none'; style-src 'self'; scrip
             <span class="theme-toggle-icon" aria-hidden="true"></span>
         </button>
 
-        <div class="page-layout">
-            <Header path={path} />
+        <div class:list={['page-layout', { 'page-layout-bare': bare }]}>
+            {bare ? <header class="bare-header"><a class="bare-home" href="/">Charles Zhao</a></header> : <Header path={path} />}
             <div class="content">
                 <main id="main" tabindex="-1">
                     <slot />
