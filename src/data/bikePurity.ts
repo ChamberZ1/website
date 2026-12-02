@@ -2,6 +2,7 @@
 // Keep exactly 100 items, roughly from tame to wild.
 export const questions = [
     'Sat on a motorcycle',
+    'Sat on a bike at a dealership until a salesperson appeared',
     'Ridden on the back of a motorcycle',
     'Ridden a scooter, dirt bike or pit bike',
     'Ridden a motorcycle yourself',
@@ -60,7 +61,6 @@ export const questions = [
     'Modified your bike',
     'Installed an aftermarket exhaust',
     'Spent more on modifications than your bike was worth',
-    'Pulled the baffles out',
     'Removed the mirrors or turn signals',
     'Revved at a stoplight to get attention',
     'Revved in a tunnel just to hear it',
