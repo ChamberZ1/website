@@ -1,6 +1,6 @@
 ---
 import { profile } from '../data/profile';
-import { getLiveSections } from '../data/sections';
+import { getLiveSections, youtube } from '../data/sections';
 
 interface Props { path?: string }
 const { path } = Astro.props;
@@ -26,7 +26,9 @@ const inSection = sections.some(({ href }) => current(href));
                 <a href="/#explore" aria-current={inSection ? 'true' : undefined}>Explore</a>
                 <div class="links-sub">
                     <div>
-                        {sections.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+                        {sections.map(({ href, label }) => href.startsWith('https:')
+                            ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+                            : <a href={href} aria-current={current(href)}>{label}</a>)}
                     </div>
                 </div>
             </div>
@@ -34,7 +36,8 @@ const inSection = sections.some(({ href }) => current(href));
 
         <nav class="links links-profile" aria-label="Profile and contact">
             <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
-            {profile.links.map(({ label, href }) => href.startsWith('mailto:')
+            {/* YouTube is listed under Explore instead. */}
+            {profile.links.filter((link) => link !== youtube).map(({ label, href }) => href.startsWith('mailto:')
                 ? <a href={href}>{label}</a>
                 : <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
         </nav>

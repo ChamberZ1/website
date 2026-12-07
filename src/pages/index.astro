@@ -8,11 +8,7 @@ import { getPosts } from '../data/posts';
 import { profile } from '../data/profile';
 import { getLiveSections } from '../data/sections';
 
-const channel = profile.links.find(({ label }) => label === 'YouTube');
-const cards = [
-    ...await getLiveSections(),
-    ...(channel ? [{ ...channel, summary: 'My YouTube channel.', image: '/assets/img/youtube-banner-800px.webp' }] : []),
-];
+const cards = await getLiveSections();
 const schema = {
     '@context': 'https://schema.org',
     '@graph': [

@@ -6,7 +6,7 @@ import { getLiveSections } from '../data/sections';
 export const GET: APIRoute = async ({ site }) => {
     const pages: { path: string; modified?: string }[] = [
         { path: '/' },
-        ...(await getLiveSections()).map(({ href }) => ({ path: href })),
+        ...(await getLiveSections()).filter(({ href }) => href.startsWith('/')).map(({ href }) => ({ path: href })),
         ...(await getPosts()).map(({ id, data }) => ({ path: `/archives/${id}`, modified: isoDate(data.updated ?? data.date) })),
     ];
     return new Response(`<?xml version="1.0" encoding="UTF-8"?>
