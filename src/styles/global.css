@@ -210,6 +210,28 @@ body {
 
 .links a:hover { color: var(--text); }
 .links a[aria-current] { color: var(--text); font-weight: 600; }
+
+/* Explore's sections, indented under it. With a mouse they open on hover or keyboard
+   focus, and stay open on those pages; touch screens always show them. */
+.links-group { display: flex; flex-direction: column; gap: 0.65rem; }
+.links-sub { display: grid; }
+.links-sub > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; min-height: 0; overflow: hidden; padding-left: 0.85rem; border-left: 1px solid var(--border); }
+.links-sub a { font-size: 0.8125rem; }
+
+@media (hover: hover) {
+    .links-group { gap: 0; }
+    .links-sub {
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        transition: grid-template-rows 0.25s var(--ease), margin-top 0.25s var(--ease), visibility 0s 0.25s;
+    }
+    .links-group:is(:hover, :focus-within, .is-open) .links-sub {
+        grid-template-rows: 1fr;
+        margin-top: 0.65rem;
+        visibility: visible;
+        transition: grid-template-rows 0.25s var(--ease), margin-top 0.25s var(--ease);
+    }
+}
 .links-profile { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 
 /* ---------- projects ---------- */
@@ -578,6 +600,11 @@ h2 {
     .bookmark-description { display: block; margin: -0.35rem 0 0; }
     .post-list :is(h2, h3) a, .block-link a { display: inline-flex; align-items: center; min-height: 44px; }
     .links a { width: 100%; font-size: 1rem; }
+    /* In the phone menu Explore's sections are always listed. */
+    .links-group, .links-sub > div { gap: 0; }
+    .links-group .links-sub { grid-template-rows: 1fr; margin-top: 0; visibility: visible; }
+    .links-sub > div { align-self: stretch; }
+    .links-sub a { font-size: 0.9375rem; }
     .links-profile { margin-top: 0.75rem; padding-top: 0.75rem; }
     .project-card { padding-bottom: 0.75rem; }
     .project-card a { min-height: 44px; margin-top: 0; padding-right: 1rem; }

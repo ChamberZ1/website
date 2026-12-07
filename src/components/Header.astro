@@ -5,8 +5,10 @@ import { getLiveSections } from '../data/sections';
 interface Props { path?: string }
 const { path } = Astro.props;
 const home = path === '/';
-// Bookmarks, Archives and the rest are reached through Explore, so it is marked while on them.
-const inSection = (await getLiveSections()).some(({ href }) => path === href || path?.startsWith(`${href}/`));
+const sections = await getLiveSections();
+const current = (href: string) => path === href ? 'page' : path?.startsWith(`${href}/`) ? 'true' : undefined;
+// Bookmarks, Archives and the rest sit under Explore, which stays open while on them.
+const inSection = sections.some(({ href }) => current(href));
 ---
 <header class="sidebar">
     <div class="sidebar-heading">
@@ -20,7 +22,14 @@ const inSection = (await getLiveSections()).some(({ href }) => path === href || 
         <nav class="links" aria-label="Site">
             <a href="/#projects">Projects</a>
             <a href="/#other">Other</a>
-            <a href="/#explore" aria-current={inSection ? 'true' : undefined}>Explore</a>
+            <div class:list={['links-group', { 'is-open': inSection }]}>
+                <a href="/#explore" aria-current={inSection ? 'true' : undefined}>Explore</a>
+                <div class="links-sub">
+                    <div>
+                        {sections.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+                    </div>
+                </div>
+            </div>
         </nav>
 
         <nav class="links links-profile" aria-label="Profile and contact">
