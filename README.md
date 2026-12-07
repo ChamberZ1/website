@@ -4,15 +4,16 @@ Personal portfolio website for yours truly.
 
 ## Pages
 
-- **/** (`src/pages/index.astro`): projects, plus cards for the sections below and YouTube
+- **/** (`src/pages/index.astro`): Projects, Other (side projects such as bikepuritytest.com), and Explore cards for the sections below and YouTube
 - **/archives** (`src/content/archives/`): posts, including the Bike Purity Test
 - **/bookmarks** (`src/pages/bookmarks/`): searchable list of recommended sites
 - **/cyber** (`public/cyber.html`): cybersecurity portfolio, styled as a desktop OS environment (live, but not linked from the landing page)
 - **/photography** (`public/photography.html`): photography gallery
 - **/services** (`public/services.html`): services and booking page (live, but not linked from the landing page)
 
-Homepage content lives in `src/data/`. Sections appear in the menu by themselves
-once they have published content.
+Homepage content lives in `src/data/`. The sidebar jumps to the homepage's
+Projects, Other and Explore; sections appear as Explore cards by themselves once
+they have published content.
 
 ## Projects Featured
 

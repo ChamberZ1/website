@@ -2,8 +2,8 @@ import { isGarageLive } from './garage';
 import { getPosts } from './posts';
 import { getBookmarks } from './bookmarks';
 
-// Navigation links and homepage cards. Bookmarks, Archives and Garage appear by
-// themselves when they have published content.
+// Homepage Explore cards. Bookmarks, Archives and Garage appear by themselves
+// when they have published content.
 interface Section {
     label: string;
     href: string;

@@ -285,6 +285,8 @@ h2 {
 /* ---------- homepage sections ---------- */
 
 .section + .section { margin-top: 3rem; }
+/* Sidebar links jump here; leave a little room above the heading. */
+.section { scroll-margin-top: 1.5rem; }
 
 .block-link { margin-top: 1.25rem; }
 .block-link a { color: var(--text-muted); font-size: 0.875rem; }

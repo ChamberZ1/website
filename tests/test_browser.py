@@ -215,8 +215,9 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.script("return document.getElementById('sidebar-content').hidden"))
         self.assertEqual(self.script('return document.activeElement.id'), 'sidebar-toggle')
         self.click('#sidebar-toggle')
-        self.click('.links a[href="/photography"]')
-        self.assertTrue(self.script("return document.body.classList.contains('photography')"))
+        self.click('.links a[href="/#explore"]')
+        self.assertTrue(self.script("return document.getElementById('sidebar-content').hidden"))
+        self.assertEqual(self.script('return location.hash'), '#explore')
 
     def test_zoom_is_stable_and_cleared_when_changing_images(self):
         self.load('photography.html')

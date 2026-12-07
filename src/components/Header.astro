@@ -5,8 +5,8 @@ import { getLiveSections } from '../data/sections';
 interface Props { path?: string }
 const { path } = Astro.props;
 const home = path === '/';
-const sections = await getLiveSections();
-const current = (href: string) => path === href ? 'page' : path?.startsWith(`${href}/`) ? 'true' : undefined;
+// Bookmarks, Archives and the rest are reached through Explore, so it is marked while on them.
+const inSection = (await getLiveSections()).some(({ href }) => path === href || path?.startsWith(`${href}/`));
 ---
 <header class="sidebar">
     <div class="sidebar-heading">
@@ -18,12 +18,13 @@ const current = (href: string) => path === href ? 'page' : path?.startsWith(`${h
 
     <div id="sidebar-content" class="sidebar-content">
         <nav class="links" aria-label="Site">
-            <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
-            <a href="/" aria-current={home ? 'page' : undefined}>Projects</a>
-            {sections.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+            <a href="/#projects">Projects</a>
+            <a href="/#other">Other</a>
+            <a href="/#explore" aria-current={inSection ? 'true' : undefined}>Explore</a>
         </nav>
 
         <nav class="links links-profile" aria-label="Profile and contact">
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
             {profile.links.map(({ label, href }) => href.startsWith('mailto:')
                 ? <a href={href}>{label}</a>
                 : <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}

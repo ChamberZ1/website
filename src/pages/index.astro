@@ -41,7 +41,7 @@ const posts = (await getPosts()).filter(({ data }) => data.showOnHome);
         </div>
     </section>
 
-    <section class="section" aria-labelledby="other-heading">
+    <section class="section" id="other" aria-labelledby="other-heading">
         <h2 id="other-heading">Other</h2>
         <div class="project-grid">
             {other.map((project) => <ProjectCard {...project} />)}
@@ -55,7 +55,7 @@ const posts = (await getPosts()).filter(({ data }) => data.showOnHome);
         </section>
     )}
 
-    <section class="section" aria-labelledby="explore-heading">
+    <section class="section" id="explore" aria-labelledby="explore-heading">
         <h2 id="explore-heading">Explore</h2>
         <div class="project-grid">
             {cards.map((card) => <SectionCard {...card} />)}
