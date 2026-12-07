@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionCard from '../components/SectionCard.astro';
 import PostList from '../components/PostList.astro';
-import { projects } from '../data/projects';
+import { projects, other } from '../data/projects';
 import { getPosts } from '../data/posts';
 import { profile } from '../data/profile';
 import { getLiveSections } from '../data/sections';
@@ -38,6 +38,13 @@ const posts = (await getPosts()).filter(({ data }) => data.showOnHome);
         <h2 id="projects-heading">Projects</h2>
         <div class="project-grid">
             {projects.map((project) => <ProjectCard {...project} />)}
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="other-heading">
+        <h2 id="other-heading">Other</h2>
+        <div class="project-grid">
+            {other.map((project) => <ProjectCard {...project} />)}
         </div>
     </section>
 

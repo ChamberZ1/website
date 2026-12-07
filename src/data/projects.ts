@@ -25,3 +25,13 @@ export const projects = [
         description: 'An X feed aggregating the latest cybersecurity news, research, and exploits from top infosec sources.',
     },
 ];
+
+/** Side projects that are not cybersecurity work. */
+export const other = [
+    {
+        title: 'Bike Purity Test',
+        href: 'https://bikepuritytest.com/',
+        linkLabel: 'bikepuritytest.com',
+        description: 'Like the Rice Purity Test, but for motorcycles. 100 questions on how far you have pushed it on two wheels.',
+    },
+];

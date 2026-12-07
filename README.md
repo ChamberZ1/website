@@ -64,7 +64,9 @@ npm run build    # output in dist/
 
 The Archives link appears by itself once one post is published.
 
-The Bike Purity Test's 100 questions and score verdicts are in
+The Bike Purity Test now lives on its own at bikepuritytest.com (separate
+repository); the Archives post is a record of it that is not kept in step.
+Its 100 questions and score verdicts are in
 `src/data/bikePurity.ts`; keep exactly 100 questions. Scoring runs in the browser
 (`public/js/bike-purity.js`), and only the final score goes into a shared link.
 
