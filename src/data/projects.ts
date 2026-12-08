@@ -1,5 +1,11 @@
 export const projects = [
     {
+        title: 'I Love Stocks',
+        href: 'https://stocks.zcharles.com/',
+        linkLabel: 'stocks.zcharles.com',
+        description: 'Stock analysis web app with price charts, fundamentals, valuation, options positioning, watchlists, and a market fear and greed gauge.',
+    },
+    {
         title: 'KubeRange',
         href: 'https://github.com/ChamberZ1/KubeRange',
         description: 'Kubernetes-based cyber range that dynamically provisions isolated vulnerable environments (DVWA, OWASP Juice Shop) for security training, with centralized log monitoring via the ELK Stack.',
