@@ -1,9 +1,8 @@
 export const projects = [
     {
-        title: 'I Love Stocks',
-        href: 'https://stocks.zcharles.com/',
-        linkLabel: 'stocks.zcharles.com',
-        description: 'Stock analysis web app with price charts, fundamentals, valuation, options positioning, watchlists, and a market fear and greed gauge.',
+        title: 'Sliver C2 Stager',
+        href: 'https://github.com/ChamberZ1/sliver',
+        description: 'A custom C++ stager built to deliver a Sliver C2 implant while evading Microsoft Defender Antivirus.',
     },
     {
         title: 'KubeRange',
@@ -16,11 +15,6 @@ export const projects = [
         description: 'Multi-layer system leveraging rules, classic ML, and deep learning models to detect phishing emails.',
     },
     {
-        title: 'Sliver C2 Stager',
-        href: 'https://github.com/ChamberZ1/sliver',
-        description: 'A custom C++ stager built to deliver a Sliver C2 implant while evading Microsoft Defender Antivirus.',
-    },
-    {
         title: 'Pi-hole Network Adblocker',
         href: 'https://github.com/ChamberZ1/pihole-network-adblocker',
         description: 'A DNS sinkhole configured on a Raspberry Pi to block and monitor DNS traffic across the home network.',
@@ -29,6 +23,12 @@ export const projects = [
         title: 'CyberTwitDaily',
         href: 'https://github.com/ChamberZ1/cybertwit',
         description: 'An X feed aggregating the latest cybersecurity news, research, and exploits from top infosec sources.',
+    },
+    {
+        title: 'I Love Stocks',
+        href: 'https://stocks.zcharles.com/',
+        linkLabel: 'stocks.zcharles.com',
+        description: 'Stock analysis web app with price charts, fundamentals, valuation, options positioning, watchlists, and a market fear and greed gauge.',
     },
 ];
 
