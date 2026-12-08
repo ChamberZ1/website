@@ -25,10 +25,10 @@ export const projects = [
         description: 'An X feed aggregating the latest cybersecurity news, research, and exploits from top infosec sources.',
     },
     {
-        title: 'I Love Stocks',
+        title: 'Stock Analysis App',
         href: 'https://stocks.zcharles.com/',
         linkLabel: 'stocks.zcharles.com',
-        description: 'Stock analysis web app with price charts, fundamentals, valuation, options positioning, watchlists, and a market fear and greed gauge.',
+        description: 'A web app with price charts, fundamentals, valuation, options positioning, watchlists, and a market fear and greed gauge.',
     },
 ];
 
