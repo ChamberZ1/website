@@ -28,7 +28,7 @@ export const projects = [
         title: 'Stock Analysis App',
         href: 'https://stocks.zcharles.com/',
         linkLabel: 'stocks.zcharles.com',
-        description: 'A web app with price charts, fundamentals, valuation, options positioning, watchlists, and a market fear and greed gauge.',
+        description: "A stock research dashboard that puts a company's charts, fundamentals, valuation, options positioning and key price levels in one place, with AI-written business overviews and SWOT analyses. It also tracks the overall market mood with a fear & greed gauge calibrated against nearly 20 years of market history, and lets you keep watchlists of the tickers you follow.",
     },
 ];
 
